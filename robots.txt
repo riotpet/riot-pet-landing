@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://riotpet.com/sitemap.xml
