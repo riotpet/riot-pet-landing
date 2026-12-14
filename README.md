@@ -44,7 +44,6 @@ The form posts `email` (plus a `_gotcha` honeypot) with `Accept: application/jso
 
 Search `index.html` for `TODO` before publishing. Each placeholder is listed in [todo.md](todo.md) under "Placeholders to fill in the code".
 
-- `TODO_INSTAGRAM_URL`, `TODO_TIKTOK_URL`, `TODO_FACEBOOK_URL`: the `sameAs` social profiles in the JSON-LD block. Replace them or delete them before publishing.
 - `FATHOM_SITE_ID_TODO`: in the commented-out analytics block in `<head>`. Google Analytics (`G-JEEXJBQC89`) is live separately.
 
 ## Regenerating the icons

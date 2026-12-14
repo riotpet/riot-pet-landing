@@ -13,7 +13,6 @@ Checks run on 2026-12-14. Code changes are on branch `seo/pre-launch-prep`.
 
 All are in `index.html`. Search for `TODO` to find them all.
 
-- [ ] **`TODO_INSTAGRAM_URL`, `TODO_TIKTOK_URL`, `TODO_FACEBOOK_URL`**: the `sameAs` list in the JSON-LD block. Replace each with the full profile URL (e.g. `https://www.instagram.com/riotpet`), and delete any you don't use. Don't push with the TODO strings still there, because Google will flag them as invalid URLs.
 - [ ] **`FATHOM_SITE_ID_TODO`** (or the Plausible line): in the commented analytics block in `<head>`. Uncomment only the one you use. If the provider's dashboard gives a slightly different snippet, use theirs.
 
 ## Settings I need to change
@@ -32,7 +31,7 @@ All are in `index.html`. Search for `TODO` to find them all.
 
 ## Off-site work
 
-- [ ] **Secure the social handles.** Claim @riotpet, or @riotpetofficial if it's taken, on Instagram, TikTok, Facebook and Pinterest. Use the same name, logo and bio everywhere, with riotpet.com in each bio. Consistent profiles help Google tie them to the site. Then fill in the `sameAs` URLs above.
+- [ ] **Secure the social handles.** Claim @riotpet, or @riotpetofficial if it's taken, on Instagram, TikTok, Facebook and Pinterest. Use the same name, logo and bio everywhere, with riotpet.com in each bio. Consistent profiles help Google tie them to the site. Then add their full URLs to the Organization JSON-LD in `index.html` as a `"sameAs": [...]` list.
 - [ ] **Earn a few real links.** Pitch local Indianapolis maker and small-business features, and pet communities (rescues, breed groups, dog-friendly spots). A handful of genuine links beats any paid "link package", which can get the domain penalised. Don't buy links.
 
 ## Before the Shopify move
