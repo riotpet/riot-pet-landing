@@ -2,3 +2,4 @@
 # Keep internal notes out of the published site.
 exclude:
   - todo.md
+  - README.md

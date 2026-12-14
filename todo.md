@@ -6,14 +6,13 @@ Checks run on 2026-12-14. Code changes are on branch `seo/pre-launch-prep`.
 
 - [ ] **Google Search Console, Domain property for `riotpet.com`.** Add the property as a *Domain* (not URL-prefix) and verify it by adding the TXT record Google gives you in GoDaddy DNS. A Domain property covers http/https and www/apex, and it carries over to Shopify later. Note: a `google-site-verification=W48ro_…` TXT record already exists, probably from Google Workspace setup. Leave it in place and add Search Console's record if it asks for a different one.
 - [ ] **Bing Webmaster Tools.** Sign in and use "Import from Google Search Console" once the GSC property is verified. That gets Bing (and DuckDuckGo, which uses Bing's index) with no extra DNS work.
-- [ ] **Waitlist provider.** Pick one of Formspree, Kit, Buttondown or Mailchimp, then paste its endpoint into the form (see `FORM_ENDPOINT_TODO` below). **Check Formcarry first:** until today the live page posted signups to a Formcarry form (`https://formcarry.com/s/kJx_psbYZGf`), and the endpoint still responds. Log in and see whether anyone has already signed up. If that account is active, you can paste that URL back in as the endpoint.
+- [ ] **Confirm the Formcarry waitlist works.** The form posts to Formcarry (`https://formcarry.com/s/kJx_psbYZGf`). Submit a test address on the live site and check it shows up in the Formcarry dashboard. The old code showed "You're on the list" even when a submission failed, so a failure could have gone unnoticed. The page now shows an error message if Formcarry rejects a submission.
 - [ ] **Privacy-friendly analytics (Plausible or Fathom).** Create the account for `riotpet.com`, then uncomment the matching line in `<head>`. Google Analytics (G-JEEXJBQC89) is still installed. Decide whether to keep it alongside, because GA usually means you need a cookie-consent banner and Plausible/Fathom don't.
 
 ## Placeholders to fill in the code
 
 All are in `index.html`. Search for `TODO` to find them all.
 
-- [ ] **`FORM_ENDPOINT_TODO`**: the form's `action` attribute. **This is the only change needed to switch the waitlist on.** While the action contains "TODO", the form stays hidden. Paste a real URL and the page shows it automatically, with "Sending…", success and error states. The email field is named `email`, which Formspree and Formcarry accept as-is. Kit, Buttondown and Mailchimp may use a different field name or block this kind of in-page submission, so check their embed code before you pick one of them.
 - [ ] **`TODO_INSTAGRAM_URL`, `TODO_TIKTOK_URL`, `TODO_FACEBOOK_URL`**: the `sameAs` list in the JSON-LD block. Replace each with the full profile URL (e.g. `https://www.instagram.com/riotpet`), and delete any you don't use. Don't push with the TODO strings still there, because Google will flag them as invalid URLs.
 - [ ] **`FATHOM_SITE_ID_TODO`** (or the Plausible line): in the commented analytics block in `<head>`. Uncomment only the one you use. If the provider's dashboard gives a slightly different snippet, use theirs.
 

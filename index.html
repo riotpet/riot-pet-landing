@@ -194,16 +194,10 @@
 
   <p class="description">Bold collars, tags and bandanas for the pet who always sides with you. Something worth the wait is coming.</p>
 
-  <!--
-    WAITLIST
-    Hidden until the form has a real endpoint. To switch it on, replace
-    FORM_ENDPOINT_TODO in the form's action attribute below with your
-    provider's URL. That is the only change needed: the script at the bottom
-    of the page reveals the form once the placeholder is gone.
-  -->
-  <section class="waitlist" id="waitlist" aria-label="Join the waitlist" hidden>
+  <!-- WAITLIST: signups post to Formcarry. To switch providers, change the form's action URL. -->
+  <section class="waitlist" id="waitlist" aria-label="Join the waitlist">
     <div class="form-row">
-      <form action="FORM_ENDPOINT_TODO" id="waitlist-form" method="POST" accept-charset="UTF-8">
+      <form action="https://formcarry.com/s/kJx_psbYZGf" id="waitlist-form" method="POST" accept-charset="UTF-8" enctype="multipart/form-data">
         <input type="hidden" name="_gotcha" /><!-- spam honeypot (Formspree / Formcarry) -->
         <label for="email" class="visually-hidden">Email address</label>
         <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
@@ -217,14 +211,9 @@
   <script>
     (function () {
       var form = document.getElementById('waitlist-form');
-      // Stay hidden while the action still holds a TODO placeholder.
-      if (!form || /TODO/.test(form.getAttribute('action') || '')) return;
-
-      var section = document.getElementById('waitlist');
       var input = document.getElementById('email');
       var btn = document.getElementById('btn');
       var status = document.getElementById('waitlist-status');
-      section.hidden = false;
 
       function setStatus(text, kind) {
         status.textContent = text;
