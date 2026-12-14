@@ -3,22 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Riot Pet</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.png" />
+  <title>Riot Pet | Bold collars, tags and bandanas for pets</title>
+  <meta name="description" content="Riot Pet makes bold collars, tags, bandanas and apparel for the pet who always sides with you. Street-culture gear for pets with attitude, coming soon." />
+  <link rel="canonical" href="https://riotpet.com/" />
+
+  <!-- Icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Social sharing -->
+  <meta property="og:site_name" content="Riot Pet" />
   <meta property="og:title" content="Riot Pet" />
   <meta property="og:description" content="Bold gear for pets with attitude. Something worth the wait is coming." />
   <meta property="og:image" content="https://riotpet.com/og-image.jpeg" />
-  <meta property="og:url" content="https://riotpet.com" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Riot.Pet wordmark on black" />
+  <meta property="og:url" content="https://riotpet.com/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://riotpet.com/og-image.svg" />
+  <meta name="twitter:image" content="https://riotpet.com/og-image.jpeg" />
+  <meta name="twitter:image:alt" content="Riot.Pet wordmark on black" />
+
+  <!-- Structured data. Replace or delete the TODO_* sameAs entries before publishing. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Riot Pet",
+    "url": "https://riotpet.com/",
+    "logo": "https://riotpet.com/icon-512.png",
+    "description": "Bold collars, tags, bandanas and apparel for pets with attitude. Street-culture pet gear.",
+    "sameAs": [
+      "TODO_INSTAGRAM_URL",
+      "TODO_TIKTOK_URL",
+      "TODO_FACEBOOK_URL"
+    ]
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JEEXJBQC89"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-JEEXJBQC89');
+  </script>
+
+  <!-- Privacy-friendly analytics: uncomment ONE line once the account exists.
+       Prefer the exact snippet your dashboard gives you if it differs.
+  <script defer data-domain="riotpet.com" src="https://plausible.io/js/script.js"></script>
+  <script defer src="https://cdn.usefathom.com/script.js" data-site="FATHOM_SITE_ID_TODO"></script>
+  -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
- 
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
     body {
       min-height: 100vh;
       background: #0a0a0a;
@@ -30,7 +79,7 @@
       justify-content: center;
       padding: 2rem;
     }
- 
+
     .wordmark {
       font-family: 'Bebas Neue', sans-serif;
       font-size: clamp(5rem, 18vw, 10rem);
@@ -42,7 +91,7 @@
       color: #e8232a;
       font-style: normal;
     }
- 
+
     .description {
       font-size: 0.75rem;
       line-height: 1.9;
@@ -52,7 +101,17 @@
       text-align: center;
       margin-bottom: 2.5rem;
     }
- 
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
     .form-row {
       display: flex;
       flex-direction: column;
@@ -77,9 +136,10 @@
       transition: border-color 0.2s;
       border-bottom: none;
     }
-    .form-row input[type="email"]:focus { border-color: #e8232a; }
+    .form-row input[type="email"]:focus,
+    .form-row input[type="email"]:user-invalid { border-color: #e8232a; }
     .form-row input::placeholder { color: #777; }
-    
+
     @media (min-width: 380px) {
       .form-row, form { flex-direction: row; }
       .form-row input[type="email"] { border-right: none !important; border-bottom: 2px solid #ffffff; }
@@ -103,13 +163,21 @@
       white-space: nowrap;
       width: 100%;
       max-width: 400px;
-      
     }
     .form-row button:hover { background: #a1080d; }
     .form-row button:disabled { opacity: 0.5; cursor: default; }
     @media (min-width: 380px) {
       .form-row button { width: auto; }
     }
+
+    .status {
+      margin-top: 0.75rem;
+      min-height: 1em;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    .status.is-success { color: #f2ede8; }
+    .status.is-error { color: #e8232a; }
 
     .note {
       margin-top: 0.75rem;
@@ -118,59 +186,77 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
- 
   </style>
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JEEXJBQC89"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-JEEXJBQC89');
-</script>
 <body>
- 
+
   <h1 class="wordmark">Riot<em>.</em>Pet</h1>
- 
-  <p class="description">Bold gear for the pet who always sides with you. Something worth the wait is coming.</p>
- 
-  <div>
+
+  <p class="description">Bold collars, tags and bandanas for the pet who always sides with you. Something worth the wait is coming.</p>
+
+  <!--
+    WAITLIST
+    Hidden until the form has a real endpoint. To switch it on, replace
+    FORM_ENDPOINT_TODO in the form's action attribute below with your
+    provider's URL. That is the only change needed: the script at the bottom
+    of the page reveals the form once the placeholder is gone.
+  -->
+  <section class="waitlist" id="waitlist" aria-label="Join the waitlist" hidden>
     <div class="form-row">
-      <form action="https://formcarry.com/s/kJx_psbYZGf" id="my-formcarry" method="POST" accept-charset="UTF-8" enctype="multipart/form-data">
-        <input type="hidden" name="_gotcha"><!-- use this to prevent spam -->
-        <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" aria-label="Email address" />
-        <button id="btn" onclick="handleSubmit(event)">Notify Me</button>
+      <form action="FORM_ENDPOINT_TODO" id="waitlist-form" method="POST" accept-charset="UTF-8">
+        <input type="hidden" name="_gotcha" /><!-- spam honeypot (Formspree / Formcarry) -->
+        <label for="email" class="visually-hidden">Email address</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email" required />
+        <button type="submit" id="btn">Notify Me</button>
       </form>
     </div>
+    <p class="status" id="waitlist-status" role="status" aria-live="polite"></p>
     <p class="note">No spam. Just the signal when we're live.</p>
-  </div>
- 
+  </section>
+
   <script>
-    async function handleSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('email');
-      const btn = document.getElementById('btn');
-      if (!input.value.trim().includes('@')) {
-        input.style.borderColor = '#e8232a';
-        input.focus();
-        return;
+    (function () {
+      var form = document.getElementById('waitlist-form');
+      // Stay hidden while the action still holds a TODO placeholder.
+      if (!form || /TODO/.test(form.getAttribute('action') || '')) return;
+
+      var section = document.getElementById('waitlist');
+      var input = document.getElementById('email');
+      var btn = document.getElementById('btn');
+      var status = document.getElementById('waitlist-status');
+      section.hidden = false;
+
+      function setStatus(text, kind) {
+        status.textContent = text;
+        status.className = 'status' + (kind ? ' is-' + kind : '');
       }
-      btn.disabled = true;
-      const form = document.getElementById('my-formcarry');
-      try {
-        await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      } catch (_) {}
-      input.value = '';
-      input.placeholder = "You're on the list ✦";
-      input.disabled = true;
-      btn.textContent = 'Done';
-    }
-    document.getElementById('email').addEventListener('keydown', e => {
-      if (e.key === 'Enter') handleSubmit(e);
-    });
+
+      // The browser's own validation (type="email", required) runs before this fires.
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        setStatus('');
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        try {
+          var res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          input.disabled = true;
+          btn.textContent = 'Done';
+          setStatus("You're on the list ✦", 'success');
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = 'Notify Me';
+          setStatus("That didn't go through. Please try again in a minute.", 'error');
+          input.focus();
+        }
+      });
+    })();
   </script>
- 
+
 </body>
 </html>
