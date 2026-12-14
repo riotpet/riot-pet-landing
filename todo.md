@@ -46,7 +46,6 @@ All are in `index.html`. Search for `TODO` to find them all.
 ## Smaller follow-ups
 
 - [ ] **Low-contrast footer note.** "No spam. Just the signal when we're live." is `#3a3a3a` on near-black, about 1.6:1 contrast, well below the 4.5:1 accessibility minimum. Consider `#777` to match the description. I didn't change it because it's a design call.
-- [ ] **Review the copy edit.** The visible tagline now leads with "Bold collars, tags and bandanas…" so the page text matches the new title and meta description. Adjust the wording if you prefer, but keep the product words.
 - [ ] `og-image.svg` is no longer referenced anywhere. Delete it or keep it as source art.
 - [ ] `favicon.png` (196 px) is no longer linked from the page. It's kept in case anything external points to it.
 

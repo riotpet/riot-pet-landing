@@ -27,6 +27,7 @@ DNS is at GoDaddy and email runs on Google Workspace; don't change the MX, SPF, 
 | `favicon.svg` | Source brand mark: an "R" drawn as a path, so it doesn't depend on a font |
 | `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Generated from `favicon.svg` (see below) |
 | `site.webmanifest` | Web app manifest: name, colours, icons |
+| `bg-texture.jpg` | Page background texture, tiled from the top centre over `#0a0a0a` |
 | `og-image.jpeg` | 1200×630 social share image used by `og:image` and `twitter:image` |
 | `og-image.svg`, `favicon.png` | Older source art, no longer linked from the page |
 | `CNAME` | GitHub Pages custom domain |
