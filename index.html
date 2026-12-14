@@ -97,11 +97,11 @@
       line-height: 1.9;
       color: #777;
       letter-spacing: 0.04em;
-      max-width: 50ch;
+      max-width: 60ch;
       text-align: center;
       margin-bottom: 2.5rem;
     }
-    .description strong { font-weight: 700; }
+    .description strong { font-weight: 700; color: #e8232a; }
 
     .visually-hidden {
       position: absolute;
@@ -173,15 +173,17 @@
 
     .status {
       margin-top: 0.75rem;
-      min-height: 1em;
       font-size: 0.7rem;
       letter-spacing: 0.04em;
+      text-align: center;
     }
+    .status:empty { display: none; }
     .status.is-success { color: #f2ede8; }
     .status.is-error { color: #e8232a; }
 
     .note {
-      margin-top: 0.75rem;
+      margin-top: 0.5rem;
+      text-align: center;
       font-size: 0.6rem;
       color: #777;
       letter-spacing: 0.1em;
